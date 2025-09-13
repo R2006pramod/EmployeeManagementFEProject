@@ -8,7 +8,7 @@
       <v-card-text>
         <v-container>
           <v-row>
-            <!--            Form Left Side Icon And Description-->
+            <!--  Form Left Side Icon And Description-->
             <v-col
               cols="12"
               sm="5"
@@ -71,7 +71,7 @@
         <small>*indicates required field</small>
       </v-card-text>
 
-      <!--      Form Cansel and Save Button-->
+      <!-- Form Cansel and Save Button-->
       <v-card-actions>
         <v-spacer></v-spacer>
         <v-btn color="red" variant="elevated" @click="closeDialog">Cancel</v-btn>
