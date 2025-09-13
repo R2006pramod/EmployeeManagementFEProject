@@ -58,6 +58,8 @@ export default {
         {title: 'Phone', key: 'phone'},
         {title: 'Designation', key: 'designation'},
         {title: 'Monthly Salary', key: 'monthly_salary_package'},
+        {title: 'Monthly Tax', key: 'monthly_tax_value'},
+        {title: 'Yearly Bonus', key: 'yearly_increasing_bonus'},
         {title: 'Net Salary', key: 'monthly_net_salary'},
         {title: 'Yearly Net', key: 'yearly_net_salary'},
         {title: 'Actions', key: 'actions', sortable: false},

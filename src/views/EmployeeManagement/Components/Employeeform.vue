@@ -28,18 +28,18 @@
               <v-row>
                 <!--  Nmae Text Field-->
                 <v-col cols="12">
-                  <v-text-field label="Name*" v-model="form.name" required variant="outlined"
-                                density="compact"></v-text-field>
+                  <v-text-field label="Name*" v-model="form.name" required variant="outlined" density="compact" :disabled="formTitle === 'Edit Employee'">
+                  </v-text-field>
                 </v-col>
                 <!-- Email Text Field-->
                 <v-col cols="12">
-                  <v-text-field label="Email*" v-model="form.email" required variant="outlined"
-                                density="compact"></v-text-field>
+                  <v-text-field label="Email*" v-model="form.email" required variant="outlined" density="compact" :disabled="formTitle === 'Edit Employee'">
+                  </v-text-field>
                 </v-col>
                 <!-- Phone Text Field-->
                 <v-col cols="12">
-                  <v-text-field label="Phone*" v-model="form.phone" required variant="outlined"
-                                density="compact"></v-text-field>
+                  <v-text-field label="Phone*" v-model="form.phone" required variant="outlined" density="compact" >
+                  </v-text-field>
                 </v-col>
                 <!--  Selection-->
                 <v-col cols="12" sm="6">
@@ -50,6 +50,7 @@
                     required
                     variant="outlined"
                     density="compact"
+                    :disabled="formTitle === 'Edit Employee'"
                   ></v-select>
                 </v-col>
                 <!-- Salary Text Field-->

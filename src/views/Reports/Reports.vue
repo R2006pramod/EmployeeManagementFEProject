@@ -1,5 +1,6 @@
 <template>
   <v-container fluid>
+    <!-- PDF export Icon -->
     <v-row align="center" class="mb-4">
       <v-col>
         <h2 class="text-h5">
@@ -15,6 +16,7 @@
       </v-col>
     </v-row>
 
+    <!-- Summary Sliders-->
     <v-row>
       <v-col cols="12" sm="6" md="3">
         <v-card color="#1976D2" theme="dark" class="pa-2">
@@ -62,6 +64,7 @@
       </v-col>
     </v-row>
 
+    <!-- table Data filters -->
     <v-card flat class="mt-6">
       <v-card-title class="d-flex align-center pe-2">
         Report Data
@@ -106,6 +109,7 @@ export default {
       headers: [
         { title: 'Name', key: 'name' },
         { title: 'Email', key: 'email' },
+        { title: 'Phone', key: 'phone' },
         { title: 'Designation', key: 'designation' },
         { title: 'Monthly Salary (LKR)', key: 'monthly_salary_package', align: 'end' },
         { title: 'Monthly Tax (LKR)', key: 'monthly_tax_value', align: 'end' },
@@ -117,17 +121,11 @@ export default {
     };
   },
   computed: {
-    employeesWithYearlySalary() {
-      return this.employees.map(emp => ({
-        ...emp,
-        yearly_net_salary: (emp.monthly_net_salary * 12) + emp.yearly_increasing_bonus
-      }));
-    },
     filteredEmployees() {
       if (!this.selectedDesignations || this.selectedDesignations.length === 0) {
-        return this.employeesWithYearlySalary;
+        return this.employees;
       }
-      return this.employeesWithYearlySalary.filter(emp =>
+      return this.employees.filter(emp =>
         this.selectedDesignations.includes(emp.designation)
       );
     },
@@ -142,8 +140,7 @@ export default {
     },
     averageSalary() {
       if (this.filteredEmployees.length === 0) return 0;
-      const total = this.totalMonthlySalary;
-      return total / this.filteredEmployees.length;
+      return this.totalMonthlySalary / this.filteredEmployees.length;
     }
   },
   mounted() {
@@ -154,7 +151,7 @@ export default {
       this.loading = true;
       try {
         const response = await employeeApi.getAllEmployees();
-        this.employees = response.data.data;
+        this.employees = response.data.data || response.data;
       } catch (error) {
         console.error("Error fetching employees for report:", error);
         await Swal.fire("Error!", "Failed to fetch employee data for the report.", "error");
@@ -164,25 +161,39 @@ export default {
     },
     exportPDF() {
       const doc = new jsPDF();
+      const today = new Date().toLocaleDateString('en-CA');
+
       doc.setFontSize(18);
       doc.text("Employee Financial Report", 14, 22);
-
       doc.setFontSize(11);
       doc.setTextColor(100);
-      const today = new Date().toLocaleDateString('en-CA');
       doc.text(`Report generated on: ${today}`, 14, 30);
 
+      const tableHead = [[
+        'Name', 'Email', 'Phone', 'Designation',
+        'Monthly Salary', 'Monthly Tax', 'Yearly Bonus',
+        'Monthly Net', 'Yearly Net'
+      ]];
+
+      const tableBody = this.filteredEmployees.map(emp => [
+        emp.name,
+        emp.email,
+        emp.phone,
+        emp.designation,
+        Number(emp.monthly_salary_package).toLocaleString(),
+        Number(emp.monthly_tax_value).toLocaleString(),
+        Number(emp.yearly_increasing_bonus).toLocaleString(),
+        Number(emp.monthly_net_salary).toLocaleString(),
+        Number(emp.yearly_net_salary).toLocaleString()
+      ]);
+
       autoTable(doc, {
-        head: [['Name', 'Designation', 'Monthly Salary', 'Monthly Tax', 'Yearly Net Salary']],
-        body: this.filteredEmployees.map(emp => [
-          emp.name,
-          emp.designation,
-          'LKR. ' + Number(emp.monthly_salary_package).toLocaleString(),
-          'LKR. ' + Number(emp.monthly_tax_value).toLocaleString(),
-          'LKR. ' + Number(emp.yearly_net_salary).toLocaleString()
-        ]),
+        head: tableHead,
+        body: tableBody,
         startY: 35,
         headStyles: { fillColor: [25, 118, 210] },
+        theme: 'grid',
+        styles: { fontSize: 8 },
       });
 
       doc.save(`Employee_Report_${today}.pdf`);
@@ -196,3 +207,4 @@ export default {
   border-radius: 8px;
 }
 </style>
+
