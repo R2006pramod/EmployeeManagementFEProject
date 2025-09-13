@@ -13,7 +13,6 @@
             <v-img width="255px" height="130px" src="@/assets/images/punctuality_8747047.png"></v-img>
           </div>
         </div>
-
         <div class="ml-5 pt-5">
           <v-list nav>
             <!-- dashboard -->
@@ -24,7 +23,9 @@
               value="Dashboard"
               @click="$router.push('/dashboard')"
             >
-              </v-list-item>
+            </v-list-item>
+
+            <!-- Employees Navigation-->
             <v-list-item
               active-class="active-color"
               prepend-icon="mdi-account-group"
@@ -33,19 +34,19 @@
               @click="$router.push('/Employees')"
             >
             </v-list-item>
+
+            <!-- Reports Navigation-->
+            <v-list-item
+              active-class="active-color"
+              prepend-icon="mdi-file-chart"
+              title="Reports"
+              value="Reports"
+              @click="$router.push('/reports')"
+            >
+            </v-list-item>
           </v-list>
         </div>
       </div>
-
-
-      <template v-slot:append>
-        <div class="pa-2">
-          <v-btn block color="red-darken-2" @click="logout">
-            <v-icon start>mdi-logout</v-icon>
-            Logout
-          </v-btn>
-        </div>
-      </template>
     </v-navigation-drawer>
   </div>
 </template>

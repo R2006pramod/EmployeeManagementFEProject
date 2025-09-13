@@ -4,7 +4,7 @@
       <v-col lg="10">
         <v-menu>
           <template v-slot:activator="{ props }">
-            <v-btn icon="mdi-account" color="primary" v-bind="props"> </v-btn>
+            <v-btn icon="mdi-account" color="primary" v-bind="props"></v-btn>
           </template>
           <v-list>
             <v-list-item @click="$router.push('/admin')">
@@ -16,7 +16,7 @@
       <v-col lg="2">
         <div class="text-right">
           <span class="font-weight-bold">Test User</span>
-          <br />
+          <br/>
           <span class="role_text">Admin</span>
         </div>
       </v-col>
